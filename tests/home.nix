@@ -13,8 +13,9 @@ let
           self.homeModules.default
           self.homeModules.prose
           self.homeModules.agents
+          self.homeModules.toolbox
+          self.homeModules.zed-languages
           self.homeModules.ghostty
-          self.homeModules.zed
           {
             home = {
               inherit username;
@@ -53,6 +54,12 @@ let
     assert (direnv.config.whitelist or { }) == { };
     assert ghostty.enable && ghostty.package == null;
     assert zed-editor.enable && zed-editor.package == null;
+    assert
+      zed-editor.userSettings.languages.Nix.language_servers == [
+        "nixd"
+        "!nil"
+      ];
+    assert !(zed-editor.userSettings.languages.TypeScript ? formatter);
     assert (ghostty.settings ? macos-titlebar-style) == packages.stdenv.hostPlatform.isDarwin;
     assert signed.config.programs.git.signing.format == "ssh";
     [

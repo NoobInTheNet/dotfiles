@@ -26,14 +26,16 @@ in
         self.darwinModules.linux-builder
         {
           home-manager.users.${example.config.system.primaryUser} = {
+            dotfiles.zed.biomeFormatter = true;
             dotfiles.omlx.executable = "/opt/example/bin/omlx";
             imports = [
               self.homeModules.prose
               self.homeModules.agents
               self.homeModules.omlx
               self.homeModules.searxng
+              self.homeModules.toolbox
+              self.homeModules.zed-languages
               self.homeModules.ghostty
-              self.homeModules.zed
             ];
           };
         }

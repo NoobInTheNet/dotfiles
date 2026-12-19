@@ -63,6 +63,8 @@
       };
 
       homeModules = {
+        zed-languages = ./modules/home/zed-languages.nix;
+        toolbox = ./modules/home/toolbox.nix;
         omlx = ./modules/home/omlx.nix;
         searxng = ./modules/home/searxng.nix;
         ssh-signing = ./modules/home/ssh-signing.nix;

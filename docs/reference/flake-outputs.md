@@ -41,6 +41,8 @@ Linux coverage ends at evaluation of the activation package.
 | `homeModules.ssh-signing` | [SSH signatures and optional hardware keys](../how-to/sign-commits.md) |
 | `homeModules.searxng` | [Local search on macOS](../how-to/run-local-services.md) |
 | `homeModules.omlx` | [Local inference on Apple Silicon](../how-to/run-local-services.md#inference) |
+| `homeModules.toolbox` | [Command-line development tools](../how-to/set-up-development-tools.md) |
+| `homeModules.zed-languages` | [Zed with Nix and Biome language servers](../how-to/set-up-development-tools.md#language-servers) |
 | `homeModules.ghostty` | [Terminal settings](../../modules/home/ghostty.nix) and platform-specific shortcuts |
 | `homeModules.zed` | [Editor settings](../../modules/home/zed.nix), Vim shortcuts and formatters |
 
@@ -80,5 +82,6 @@ The [setup guide](../how-to/enable-integrations.md#ghostty-and-zed) lists the pr
 - Zed writes `zed/settings.json` and `zed/keymap.json`. It uses Vim mode, relative line numbers,
   inlay hints and Git status in tabs. In normal and visual modes, Space starts a shortcut.
   Follow it with `f` for files, `/` for search, `g` for Git or `t` for the terminal.
+  Use `r` for references and `i` for the implementation.
   Use `[ h` and `] h` to move between changes.
 - Zed invokes the selected Nix package set's `nixfmt` and `rumdl` directly for Nix and Markdown.

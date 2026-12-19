@@ -11,6 +11,7 @@ in
 
     userSettings = {
       cli_default_open_behavior = mkDefault "new_window";
+      git.inline_blame.delay_ms = mkDefault 600;
       git_panel.tree_view = mkDefault true;
       telemetry.metrics = mkDefault false;
       theme = {
@@ -87,6 +88,8 @@ in
           "space g" = "git_panel::ToggleFocus";
           "space t" = "terminal_panel::ToggleFocus";
           "space o" = "outline_panel::ToggleFocus";
+          "space r" = "editor::FindAllReferences";
+          "space i" = "editor::GoToImplementation";
           "space d" = "diagnostics::Deploy";
           "space c" = "task::Spawn";
           "] h" = "editor::GoToHunk";
