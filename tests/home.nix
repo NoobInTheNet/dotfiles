@@ -11,6 +11,7 @@ let
         pkgs = packages;
         modules = [
           self.homeModules.default
+          self.homeModules.prose
           self.homeModules.ghostty
           self.homeModules.zed
           {

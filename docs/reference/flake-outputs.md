@@ -11,6 +11,7 @@ that platform.
 | `darwinModules.preferences` | [Finder, shared volume and text preferences](../../modules/darwin/preferences.nix) |
 | `darwinModules.nix` | [Nix daemon process type, garbage collection and store optimization](../../modules/darwin/nix.nix) |
 | `darwinModules.linux-builder` | [Local Linux guest](../../modules/darwin/linux-builder.nix) without nested virtualization |
+| `packages.system.vale-staged` | Check the Markdown blobs in the Git index |
 | `checks.system` | [Build and source checks](quality-checks.md) |
 | `formatter.system` | Formatter for `nix fmt` |
 | `devShells.system.default` | Pinned tools for development and Git hooks |
@@ -34,6 +35,7 @@ Linux coverage ends at evaluation of the activation package.
 | `homeModules.direnv` | direnv with Nix integration and no trusted directory prefixes |
 | `homeModules.xdg` | XDG base directories without moving existing files |
 | `homeModules.default` | Shell, Git, direnv and XDG |
+| `homeModules.prose` | [Vale, staged Markdown and optional commit feedback](../how-to/check-prose.md) |
 | `homeModules.ghostty` | [Terminal settings](../../modules/home/ghostty.nix) and platform-specific shortcuts |
 | `homeModules.zed` | [Editor settings](../../modules/home/zed.nix), Vim shortcuts and formatters |
 

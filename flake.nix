@@ -62,6 +62,7 @@
       };
 
       homeModules = {
+        prose = ./modules/home/prose.nix;
         shell = ./modules/home/shell.nix;
         git = ./modules/home/git.nix;
         direnv = ./modules/home/direnv.nix;
@@ -83,6 +84,8 @@
           ./hosts/example.nix
         ];
       };
+
+      packages.${system}.vale-staged = pkgs.callPackage ./pkgs/vale-staged/package.nix { };
 
       apps.${system} = {
         check = {

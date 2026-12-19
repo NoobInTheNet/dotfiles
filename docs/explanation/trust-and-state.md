@@ -16,6 +16,14 @@ A retained generation can restore an earlier configuration. It cannot recover ar
 to user data or undo every side effect of activation. That is why the
 [installation guide](../how-to/install-on-a-mac.md) starts with a backup.
 
+## Prose policy
+
+The CLI, editor and staged checks share the built-in Vale rules and a small vocabulary.
+In a trial on the first 22 Markdown files, the Google style (0.7.2) raised 78 alerts.
+Sixteen conflicted with the headings or punctuation of the decision template. It also suggested
+changing “Touch ID” to “tap ID”. A short review of the claims, examples and order of steps
+catches problems that a longer list of word substitutions misses.
+
 ## Linux builder
 
 The stock [Linux builder](https://github.com/NixOS/nixpkgs/blob/21757821b3c182b13d9a7eea3d907e0e8b2a83c3/doc/packages/darwin-builder.section.md)

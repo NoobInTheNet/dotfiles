@@ -32,6 +32,7 @@ The author reviews the rationale, identity and sign-off.
   checks the generated Zsh syntax, completion cache lifecycle and Git identity.
 - `treefmt` runs the [configured tools](../../nix/treefmt.nix) on a writable copy.
 - `prose` rejects any Vale alert and checks local links and fragments with lychee.
+- `prose-integration` checks the Git index and message hook with a disposable repository.
 - `decisions` checks the structure and chosen option of each architecture decision.
 - `workflows` checks the workflow with actionlint and zizmor in offline mode.
 - `privacy` scans the source with Gitleaks and [local rules](../../.gitleaks.toml).
