@@ -50,16 +50,24 @@
       treefmt = (treefmt-nix.lib.evalModule pkgs ./nix/treefmt.nix).config.build;
     in
     {
-      darwinModules.core.imports = [
-        home-manager.darwinModules.home-manager
-        ./modules/darwin/core.nix
-      ];
+      darwinModules = {
+        core.imports = [
+          home-manager.darwinModules.home-manager
+          ./modules/darwin/core.nix
+        ];
+        security = ./modules/darwin/security.nix;
+        preferences = ./modules/darwin/preferences.nix;
+        nix = ./modules/darwin/nix.nix;
+        linux-builder = ./modules/darwin/linux-builder.nix;
+      };
 
       homeModules = {
         shell = ./modules/home/shell.nix;
         git = ./modules/home/git.nix;
         direnv = ./modules/home/direnv.nix;
         xdg = ./modules/home/xdg.nix;
+        ghostty = ./modules/home/ghostty.nix;
+        zed = ./modules/home/zed.nix;
         default.imports = [
           self.homeModules.shell
           self.homeModules.git

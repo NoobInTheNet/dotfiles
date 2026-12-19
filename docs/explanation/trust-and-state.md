@@ -15,3 +15,15 @@ after system changes have taken effect.
 A retained generation can restore an earlier configuration. It cannot recover arbitrary changes
 to user data or undo every side effect of activation. That is why the
 [installation guide](../how-to/install-on-a-mac.md) starts with a backup.
+
+## Linux builder
+
+The stock [Linux builder](https://github.com/NixOS/nixpkgs/blob/21757821b3c182b13d9a7eea3d907e0e8b2a83c3/doc/packages/darwin-builder.section.md)
+uses a publicly known SSH host key. It is suitable only for local use. The key cannot establish
+the identity of a remote machine.
+
+When the builder is disabled, the pinned
+[nix-darwin module](https://github.com/nix-darwin/nix-darwin/blob/4748a9b01d0df23ea74e42fe300c51a1900a5c20/modules/nix/linux-builder.nix#L175-L179)
+removes its working directory before system checks run. The core module checks that path first
+and stops activation if it exists. This protection belongs to the generation being activated.
+A rollback can select a generation without it.

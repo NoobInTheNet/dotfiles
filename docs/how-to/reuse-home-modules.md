@@ -21,6 +21,7 @@ modules = [
 For the full [development profile](../reference/flake-outputs.md#home-manager-modules), use
 `dotfiles.homeModules.default` instead of the two individual imports. With the example
 Mac, change the imports inside `home-manager.users.${username}` in the host file.
+[Ghostty and Zed](enable-integrations.md#ghostty-and-zed) are separate imports.
 
 ## Adjust the shell
 

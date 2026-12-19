@@ -7,6 +7,10 @@ that platform.
 | --- | --- |
 | `darwinConfigurations.example.system` | Complete system for the example Mac |
 | `darwinModules.core` | Home Manager integration and [shared defaults](../../modules/darwin/core.nix) |
+| `darwinModules.security` | [Application firewall, stealth mode and Touch ID for sudo](../../modules/darwin/security.nix) |
+| `darwinModules.preferences` | [Finder, shared volume and text preferences](../../modules/darwin/preferences.nix) |
+| `darwinModules.nix` | [Nix daemon process type, garbage collection and store optimization](../../modules/darwin/nix.nix) |
+| `darwinModules.linux-builder` | [Local Linux guest](../../modules/darwin/linux-builder.nix) without nested virtualization |
 | `checks.system` | [Build and source checks](quality-checks.md) |
 | `formatter.system` | Formatter for `nix fmt` |
 | `devShells.system.default` | Pinned tools for development and Git hooks |
@@ -15,12 +19,13 @@ that platform.
 
 The core module enables the Nix command interface and flakes. It imports the Home Manager
 module for nix-darwin and defaults both `home-manager.useGlobalPkgs` and
-`home-manager.useUserPackages` to `true`.
+`home-manager.useUserPackages` to `true`. When the Linux builder is off, the core stops
+activation if the [builder directory](../explanation/trust-and-state.md#linux-builder) exists.
 
 ## Home Manager modules
 
-Each module works with standalone Home Manager. The default imports all four. Linux coverage
-ends at evaluation of the activation package.
+Each module works with standalone Home Manager. The default imports the first four modules.
+Linux coverage ends at evaluation of the activation package.
 
 | Output | Behavior |
 | --- | --- |
@@ -28,7 +33,9 @@ ends at evaluation of the activation package.
 | `homeModules.git` | Explicit identity, fast-forward pulls and delta diffs |
 | `homeModules.direnv` | direnv with Nix integration and no trusted directory prefixes |
 | `homeModules.xdg` | XDG base directories without moving existing files |
-| `homeModules.default` | The complete development profile |
+| `homeModules.default` | Shell, Git, direnv and XDG |
+| `homeModules.ghostty` | [Terminal settings](../../modules/home/ghostty.nix) and platform-specific shortcuts |
+| `homeModules.zed` | [Editor settings](../../modules/home/zed.nix), Vim shortcuts and formatters |
 
 ### Shell
 
@@ -54,3 +61,17 @@ files. Git requires an explicit identity. The module supplies no credentials or 
 With an implicit `--force-with-lease`, `push.useForceIfIncludes` also checks the branch's
 reflog for the remote tip. A background fetch alone cannot satisfy that extra check.
 It does not protect a plain `--force` push.
+
+### Ghostty and Zed
+
+Both modules set `package = null`. They manage files under the XDG configuration directory.
+The [setup guide](../how-to/enable-integrations.md#ghostty-and-zed) lists the prerequisites.
+
+- Ghostty writes `ghostty/config`. Each surface has a 100 MB scrollback budget. Use
+  `Alt-Left` and `Alt-Right` to move by word. On macOS, left Option sends Alt, Command with
+  the grave accent key toggles the quick terminal and `Cmd-Shift-S` opens the scrollback in a file.
+- Zed writes `zed/settings.json` and `zed/keymap.json`. It uses Vim mode, relative line numbers,
+  inlay hints and Git status in tabs. In normal and visual modes, Space starts a shortcut.
+  Follow it with `f` for files, `/` for search, `g` for Git or `t` for the terminal.
+  Use `[ h` and `] h` to move between changes.
+- Zed invokes the selected Nix package set's `nixfmt` and `rumdl` directly for Nix and Markdown.

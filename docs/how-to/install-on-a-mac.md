@@ -6,6 +6,8 @@ nix-darwin can manage Nix. Stop if another tool must retain control of the daemo
 
 1. Back up the Mac and any files that Home Manager will manage. Check the selected account
    against `id -un` and confirm its home directory. Review the hostname and both state versions.
+   If a Linux builder already exists, [review its state](enable-integrations.md#linux-builder)
+   before switching.
 
 2. Build from the host directory as your usual user. Inspect the activation script and the
    package list. Resolve unexpected changes before continuing.

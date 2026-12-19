@@ -24,8 +24,12 @@ The author reviews the rationale, identity and sign-off.
 ## Flake checks
 
 - `host` builds the example system and its Home Manager generation.
-- `home` evaluates standalone profiles on `aarch64-darwin`, `aarch64-linux` and `x86_64-linux`.
-  On Darwin it checks the generated Zsh syntax, completion cache lifecycle and Git identity.
+- `workstation` builds a second system with all optional modules, including Ghostty and Zed.
+- `builder-state` runs the pre-activation script in a temporary directory. It checks that an
+  existing builder disk stops activation and survives the attempt.
+- `home` evaluates all Home Manager modules together on `aarch64-darwin`, `aarch64-linux`
+  and `x86_64-linux`. It checks that the example leaves the GUI apps out. On Darwin it also
+  checks the generated Zsh syntax, completion cache lifecycle and Git identity.
 - `treefmt` runs the [configured tools](../../nix/treefmt.nix) on a writable copy.
 - `prose` rejects any Vale alert and checks local links and fragments with lychee.
 - `decisions` checks the structure and chosen option of each architecture decision.

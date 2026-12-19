@@ -11,6 +11,8 @@ let
         pkgs = packages;
         modules = [
           self.homeModules.default
+          self.homeModules.ghostty
+          self.homeModules.zed
           {
             home = {
               inherit username;
@@ -20,13 +22,21 @@ let
           }
         ];
       };
-      inherit (profile.config.programs) git direnv;
+      inherit (profile.config.programs)
+        git
+        direnv
+        ghostty
+        zed-editor
+        ;
     in
     assert git.enable && direnv.enable && direnv.nix-direnv.enable;
     assert profile.config.xdg.enable && profile.config.programs.zsh.enable;
     assert !(git.settings.user ? name || git.settings.user ? email);
     assert git.signing.key == null;
     assert (direnv.config.whitelist or { }) == { };
+    assert ghostty.enable && ghostty.package == null;
+    assert zed-editor.enable && zed-editor.package == null;
+    assert (ghostty.settings ? macos-titlebar-style) == packages.stdenv.hostPlatform.isDarwin;
     profile.activationPackage.drvPath;
 
   systems = [
@@ -38,6 +48,7 @@ let
   user = config.home-manager.users.${config.system.primaryUser};
   completion = pkgs.writeText "completion.zsh" user.programs.zsh.completionInit;
 in
+assert !user.programs.ghostty.enable && !user.programs.zed-editor.enable;
 # Force standalone evaluation without depending on Linux store outputs.
 builtins.deepSeq (map evaluate systems) (
   pkgs.runCommandLocal "home"

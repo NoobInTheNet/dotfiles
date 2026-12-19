@@ -4,9 +4,29 @@
   treefmt,
   prose,
 }:
+let
+  example = self.darwinConfigurations.example;
+in
 {
-  host = self.darwinConfigurations.example.system;
+  host = example.system;
   home = import ../tests/home.nix { inherit self pkgs; };
+  builder-state = import ../tests/builder-state.nix { inherit self pkgs; };
+
+  workstation =
+    (example.extendModules {
+      modules = [
+        self.darwinModules.security
+        self.darwinModules.preferences
+        self.darwinModules.nix
+        self.darwinModules.linux-builder
+        {
+          home-manager.users.${example.config.system.primaryUser}.imports = [
+            self.homeModules.ghostty
+            self.homeModules.zed
+          ];
+        }
+      ];
+    }).system;
 
   treefmt = pkgs.runCommandLocal "format" { nativeBuildInputs = [ treefmt.wrapper ]; } ''
     # Check a writable copy without initializing a Git repository.

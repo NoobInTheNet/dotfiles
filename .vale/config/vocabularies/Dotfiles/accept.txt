@@ -1,6 +1,10 @@
 actionlint
+Catppuccin
 Cocogitto
 dotfiles
+Ghostty
 Gitleaks
+keymap
 reflog
+scrollback
 zizmor
