@@ -5,6 +5,7 @@ dotfiles
 Ghostty
 Gitleaks
 keymap
+OpenCode
 reflog
 scrollback
 zizmor

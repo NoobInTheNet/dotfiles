@@ -11,6 +11,7 @@ in
   host = example.system;
   home = import ../tests/home.nix { inherit self pkgs; };
   prose-integration = import ../tests/prose.nix { inherit self pkgs; };
+  agents = import ../tests/agents.nix { inherit self pkgs; };
   builder-state = import ../tests/builder-state.nix { inherit self pkgs; };
 
   workstation =
@@ -23,6 +24,7 @@ in
         {
           home-manager.users.${example.config.system.primaryUser}.imports = [
             self.homeModules.prose
+            self.homeModules.agents
             self.homeModules.ghostty
             self.homeModules.zed
           ];

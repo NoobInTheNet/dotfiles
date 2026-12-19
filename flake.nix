@@ -62,6 +62,7 @@
       };
 
       homeModules = {
+        agents = ./modules/home/agents.nix;
         prose = ./modules/home/prose.nix;
         shell = ./modules/home/shell.nix;
         git = ./modules/home/git.nix;

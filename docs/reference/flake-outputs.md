@@ -36,6 +36,7 @@ Linux coverage ends at evaluation of the activation package.
 | `homeModules.xdg` | XDG base directories without moving existing files |
 | `homeModules.default` | Shell, Git, direnv and XDG |
 | `homeModules.prose` | [Vale, staged Markdown and optional commit feedback](../how-to/check-prose.md) |
+| `homeModules.agents` | [Claude Code, Codex and OpenCode](../how-to/configure-agents.md) |
 | `homeModules.ghostty` | [Terminal settings](../../modules/home/ghostty.nix) and platform-specific shortcuts |
 | `homeModules.zed` | [Editor settings](../../modules/home/zed.nix), Vim shortcuts and formatters |
 

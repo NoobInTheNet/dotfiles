@@ -12,6 +12,7 @@ let
         modules = [
           self.homeModules.default
           self.homeModules.prose
+          self.homeModules.agents
           self.homeModules.ghostty
           self.homeModules.zed
           {

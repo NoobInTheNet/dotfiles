@@ -10,6 +10,7 @@
 - [Reuse individual Home Manager modules](how-to/reuse-home-modules.md)
 - [Choose workstation integrations](how-to/enable-integrations.md)
 - [Check prose before committing](how-to/check-prose.md)
+- [Configure coding agents](how-to/configure-agents.md)
 - [Install on a Mac](how-to/install-on-a-mac.md)
 - [Update dependencies](how-to/update-dependencies.md)
 - [Recover a previous generation](how-to/maintain-and-roll-back.md)
