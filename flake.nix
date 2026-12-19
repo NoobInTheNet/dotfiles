@@ -93,6 +93,10 @@
         ];
       };
 
+      darwinConfigurations.showcase = self.darwinConfigurations.example.extendModules {
+        modules = [ ./hosts/showcase.nix ];
+      };
+
       packages.${system}.vale-staged = pkgs.callPackage ./pkgs/vale-staged/package.nix { };
 
       apps.${system} = {

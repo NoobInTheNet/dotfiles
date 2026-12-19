@@ -7,6 +7,11 @@ description = "Use the configured account to derive home paths"
 regex = '''(?m)(?:^|[^a-zA-Z0-9_./-])/(?:Users|home)/([a-zA-Z0-9._-]+)'''
 
 [[rules]]
+id = "ssh-public-key"
+description = "Keep identifying SSH public keys in the downstream host"
+regex = '''(?:ssh-(?:rsa|ed25519)|ecdsa-sha2-nistp(?:256|384|521)|sk-[a-z0-9-]+@openssh\.com)[ \t]+AAAA[A-Za-z0-9+/]{36,}'''
+
+[[rules]]
 id = "personal-email"
 description = "Use example domains for email addresses"
 regex = '''(?i)\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b'''

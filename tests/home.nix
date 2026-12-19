@@ -75,19 +75,30 @@ let
   ];
   inherit (self.darwinConfigurations.example) config;
   user = config.home-manager.users.${config.system.primaryUser};
+  showcase = self.darwinConfigurations.showcase.config;
+  full = showcase.home-manager.users.${showcase.system.primaryUser};
   completion = pkgs.writeText "completion.zsh" user.programs.zsh.completionInit;
 in
 assert !user.programs.ghostty.enable && !user.programs.zed-editor.enable;
+assert !user.programs.codex.enable && user.programs.git.signing.key == null;
+assert !(user.launchd.agents ? searxng || user.launchd.agents ? omlx);
 # Force standalone evaluation without depending on Linux store outputs.
 builtins.deepSeq (map evaluate systems) (
   pkgs.runCommandLocal "home"
     {
       nativeBuildInputs = [
+        pkgs.jq
         pkgs.zsh
         pkgs.gitMinimal
       ];
     }
     ''
+      settings=${full.home.activationPackage}/home-files/.config/zed/settings.json
+      jq -e '.languages.TypeScript.formatter.language_server.name == "biome" and
+             .lsp.vale.initialization_options.syncOnStartup == false' "$settings"
+      for server in biome nixd vale; do
+        test -x "$(jq -r --arg name "$server" '.lsp[$name].binary.path' "$settings")"
+      done
       cd ${user.home.activationPackage}/home-files
       zsh -fn .config/zsh/.zshrc
       email=$(git config --file .config/git/config --get user.email)

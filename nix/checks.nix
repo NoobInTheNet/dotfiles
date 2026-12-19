@@ -4,11 +4,9 @@
   treefmt,
   prose,
 }:
-let
-  example = self.darwinConfigurations.example;
-in
 {
-  host = example.system;
+  host = self.darwinConfigurations.example.system;
+  workstation = self.darwinConfigurations.showcase.system;
   home = import ../tests/home.nix { inherit self pkgs; };
   prose-integration = import ../tests/prose.nix { inherit self pkgs; };
   home-audit = import ../tests/home-audit.nix { inherit self pkgs; };
@@ -16,33 +14,6 @@ in
   signing = import ../tests/signing.nix { inherit self pkgs; };
   services = import ../tests/services.nix { inherit self pkgs; };
   builder-state = import ../tests/builder-state.nix { inherit self pkgs; };
-
-  workstation =
-    (example.extendModules {
-      modules = [
-        self.darwinModules.brave
-        self.darwinModules.security
-        self.darwinModules.preferences
-        self.darwinModules.nix
-        self.darwinModules.linux-builder
-        {
-          home-manager.users.${example.config.system.primaryUser} = {
-            dotfiles.zed.biomeFormatter = true;
-            dotfiles.omlx.executable = "/opt/example/bin/omlx";
-            imports = [
-              self.homeModules.prose
-              self.homeModules.agents
-              self.homeModules.omlx
-              self.homeModules.searxng
-              self.homeModules.toolbox
-              self.homeModules.zed-languages
-              self.homeModules.home-audit
-              self.homeModules.ghostty
-            ];
-          };
-        }
-      ];
-    }).system;
 
   treefmt = pkgs.runCommandLocal "format" { nativeBuildInputs = [ treefmt.wrapper ]; } ''
     # Check a writable copy without initializing a Git repository.

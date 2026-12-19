@@ -1,10 +1,10 @@
 # Reuse individual Home Manager modules
 
 In an existing Home Manager flake, add the public repository as an input and include
-`dotfiles` in the arguments to `outputs`. Replace the placeholder with the repository you trust.
+`dotfiles` in the arguments to `outputs`.
 
 ```nix
-inputs.dotfiles.url = "github:OWNER/REPOSITORY";
+inputs.dotfiles.url = "github:NoobInTheNet/dotfiles";
 ```
 
 Add the modules you want to the `modules` list in your `homeManagerConfiguration`.
@@ -18,7 +18,7 @@ modules = [
 ];
 ```
 
-For the full [development profile](../reference/flake-outputs.md#home-manager-modules), use
+For the base [development profile](../reference/flake-outputs.md#home-manager-modules), use
 `dotfiles.homeModules.default` instead of the two individual imports. With the example
 Mac, change the imports inside `home-manager.users.${username}` in the host file.
 [Ghostty and Zed](enable-integrations.md#ghostty-and-zed) are separate imports.
@@ -54,9 +54,7 @@ programs.git.settings.user = {
 };
 ```
 
-For SSH signing, set `programs.git.signing.format` to `"ssh"`, point
-`programs.git.signing.key` at a public key using a string path, and set
-`programs.git.signing.signByDefault` to `true`. Keep private key material outside the flake.
+To sign commits, [configure an SSH identity](sign-commits.md) in the same profile.
 
 ## Verify the profile
 

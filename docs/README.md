@@ -1,8 +1,10 @@
 # Documentation
 
-## Tutorial
+## Tutorials
 
 [Build your first host](tutorials/build-your-first-host.md) and inspect the resulting system.
+
+[Explore the showcase](tutorials/explore-the-showcase.md) and trace an editor setting to its binary.
 
 ## How-to guides
 

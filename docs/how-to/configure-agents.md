@@ -21,6 +21,12 @@ Review the [instructions](../../config/agents/engineering.md) and
 `dotfiles.agents.extraSkills.my-skill = ./my-skill;`. Include a `SKILL.md` and pin external sources.
 The skill runs with the client's permissions.
 
+The [showcase](../../hosts/showcase.nix) adds the
+[diagnosing-bugs skill](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/diagnosing-bugs)
+under the [upstream MIT license](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE).
+Review the instructions and script template before adopting that pin. The base agent module
+ships only the local writing skill.
+
 Start a new session and check its active rules before opening a sensitive project. Claude Code
 and OpenCode ask about shell commands. Codex permits workspace writes with network access off
 in its sandbox. Local rules can change these defaults. A file rule cannot restrict every way

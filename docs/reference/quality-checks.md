@@ -24,23 +24,24 @@ The author reviews the rationale, identity and sign-off.
 ## Flake checks
 
 - `host` builds the example system and its Home Manager generation.
-- `workstation` builds a second system with all optional modules, including Ghostty and Zed.
+- `workstation` builds the [showcase](../../hosts/showcase.nix) with all optional modules.
 - `builder-state` runs the pre-activation script in a temporary directory. It checks that an
   existing builder disk stops activation and survives the attempt.
 - `home` evaluates portable Home Manager modules on `aarch64-darwin`, `aarch64-linux`
   and `x86_64-linux`. It checks that the example leaves the GUI apps out. On Darwin it also
-  checks the generated Zsh syntax, completion cache lifecycle and Git identity.
+  checks the generated Zsh syntax, completion cache lifecycle, Git identity and Zed servers.
 - `treefmt` runs the [configured tools](../../nix/treefmt.nix) on a writable copy.
 - `prose` rejects any Vale alert and checks local links and fragments with lychee.
 - `prose-integration` checks the Git index and message hook with a disposable repository.
 - `home-audit` checks a disposable home with unusual names, XDG overrides and a linked parent.
-- `agents` checks the instructions, skill and permissions in each generated profile.
+- `agents` checks the instructions, both skills and permissions in each generated profile.
 - `signing` checks the generated Git identity, signer and trust file with a synthetic public key.
 - `services` checks the search launcher with a probe, private file access and inference arguments.
   Neither service starts during the check.
 - `decisions` checks the structure and chosen option of each architecture decision.
 - `workflows` checks the workflow with actionlint and zizmor in offline mode.
-- `privacy` scans the source with Gitleaks and [local rules](../../.gitleaks.toml).
+- `privacy` scans the source with Gitleaks and [local rules](../../.gitleaks.toml) for account paths,
+  email addresses and SSH public keys.
 
 The [workflow](../../.github/workflows/ci.yml) runs the full check on a hosted Mac.
 External links require a separate online check with `nix develop -c lychee --include-fragments .`.

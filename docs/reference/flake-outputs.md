@@ -6,6 +6,7 @@ that platform.
 | Output | Value |
 | --- | --- |
 | `darwinConfigurations.example.system` | Complete system for the example Mac |
+| `darwinConfigurations.showcase.system` | [Full synthetic workstation](../../hosts/showcase.nix) for inspection |
 | `darwinModules.core` | Home Manager integration and [shared defaults](../../modules/darwin/core.nix) |
 | `darwinModules.brave` | [Brave analytics, daily ping and Web Discovery preferences](../how-to/enable-integrations.md#brave) |
 | `darwinModules.security` | [Application firewall, stealth mode and Touch ID for sudo](../../modules/darwin/security.nix) |
@@ -26,8 +27,9 @@ activation if the [builder directory](../explanation/trust-and-state.md#linux-bu
 
 ## Home Manager modules
 
-Each module works with standalone Home Manager. The default imports the first four modules.
-Linux coverage ends at evaluation of the activation package.
+The default imports the first four modules. All modules support standalone Home Manager.
+Search needs macOS and inference needs Apple Silicon. Linux coverage for the other modules
+ends at evaluation of the activation package.
 
 | Output | Behavior |
 | --- | --- |

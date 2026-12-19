@@ -1,9 +1,8 @@
 { self, pkgs }:
 let
-  home = self.darwinConfigurations.example.extendModules {
-    modules = [ { home-manager.users.example.imports = [ self.homeModules.agents ]; } ];
-  };
-  user = home.config.home-manager.users.example;
+  inherit (self.darwinConfigurations.showcase) config;
+  user = config.home-manager.users.${config.system.primaryUser};
+  skill = user.dotfiles.agents.extraSkills.diagnosing-bugs;
 in
 assert builtins.all (app: app.enable && app.package == null) (
   with user.programs;
@@ -25,6 +24,7 @@ pkgs.runCommandLocal "agents"
     for context in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md; do
       cmp "$context" ${../config/agents/engineering.md}
       cmp "$(dirname "$context")/skills/review-prose/SKILL.md" ${../config/agents/skills/review-prose/SKILL.md}
+      cmp "$(dirname "$context")/skills/diagnosing-bugs/SKILL.md" ${skill}/SKILL.md
     done
     jq -e '.permissions.ask | index("Bash") != null' .claude/settings.json
     taplo get -f .codex/config.toml -o json | jq -e '.sandbox_mode == "workspace-write" and .sandbox_workspace_write.network_access == false'
