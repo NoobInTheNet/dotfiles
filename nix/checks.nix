@@ -13,6 +13,7 @@ in
   prose-integration = import ../tests/prose.nix { inherit self pkgs; };
   agents = import ../tests/agents.nix { inherit self pkgs; };
   signing = import ../tests/signing.nix { inherit self pkgs; };
+  services = import ../tests/services.nix { inherit self pkgs; };
   builder-state = import ../tests/builder-state.nix { inherit self pkgs; };
 
   workstation =
@@ -26,6 +27,7 @@ in
           home-manager.users.${example.config.system.primaryUser}.imports = [
             self.homeModules.prose
             self.homeModules.agents
+            self.homeModules.searxng
             self.homeModules.ghostty
             self.homeModules.zed
           ];

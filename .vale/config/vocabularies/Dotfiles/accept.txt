@@ -9,4 +9,5 @@ OpenCode
 OpenSSH
 reflog
 scrollback
+SearXNG
 zizmor

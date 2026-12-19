@@ -12,6 +12,7 @@
 - [Check prose before committing](how-to/check-prose.md)
 - [Configure coding agents](how-to/configure-agents.md)
 - [Sign commits with SSH](how-to/sign-commits.md)
+- [Run local services on macOS](how-to/run-local-services.md)
 - [Install on a Mac](how-to/install-on-a-mac.md)
 - [Update dependencies](how-to/update-dependencies.md)
 - [Recover a previous generation](how-to/maintain-and-roll-back.md)

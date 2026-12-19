@@ -35,6 +35,7 @@ The author reviews the rationale, identity and sign-off.
 - `prose-integration` checks the Git index and message hook with a disposable repository.
 - `agents` checks the instructions, skill and permissions in each generated profile.
 - `signing` checks the generated Git identity, signer and trust file with a synthetic public key.
+- `services` runs the search launcher against a probe and checks file access without a listener.
 - `decisions` checks the structure and chosen option of each architecture decision.
 - `workflows` checks the workflow with actionlint and zizmor in offline mode.
 - `privacy` scans the source with Gitleaks and [local rules](../../.gitleaks.toml).

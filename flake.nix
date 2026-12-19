@@ -62,6 +62,7 @@
       };
 
       homeModules = {
+        searxng = ./modules/home/searxng.nix;
         ssh-signing = ./modules/home/ssh-signing.nix;
         agents = ./modules/home/agents.nix;
         prose = ./modules/home/prose.nix;
