@@ -62,6 +62,21 @@ programs.ssh = {
 };
 ```
 
+## Brave
+
+Install the stable browser separately. Review the [three preferences](../../modules/darwin/brave.nix)
+and record any previous values before adding `dotfiles.darwinModules.brave`. The module asks
+Brave to turn off product analytics, the daily usage ping and the Web Discovery Project.
+It writes user defaults without editing browser profiles.
+
+Restart Brave after activation. Open `brave://policy` and check the values and status against
+[Brave's policy guide](https://support.brave.app/hc/en-us/articles/360039248271-Group-Policy).
+Managed policy can override these preferences. Check the browser settings if a key has no effect.
+
+Removing the import stops future writes. Restore any previous values yourself. For a key that
+was absent, quit Brave and delete just that key, for example with
+`defaults delete com.brave.Browser BraveStatsPingEnabled`.
+
 ## Ghostty and Zed
 
 Install the apps you want separately. Install JetBrainsMono Nerd Font or change the font

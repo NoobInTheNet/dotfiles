@@ -19,6 +19,7 @@ in
   workstation =
     (example.extendModules {
       modules = [
+        self.darwinModules.brave
         self.darwinModules.security
         self.darwinModules.preferences
         self.darwinModules.nix

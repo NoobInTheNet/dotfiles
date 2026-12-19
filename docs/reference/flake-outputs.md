@@ -7,6 +7,7 @@ that platform.
 | --- | --- |
 | `darwinConfigurations.example.system` | Complete system for the example Mac |
 | `darwinModules.core` | Home Manager integration and [shared defaults](../../modules/darwin/core.nix) |
+| `darwinModules.brave` | [Brave analytics, daily ping and Web Discovery preferences](../how-to/enable-integrations.md#brave) |
 | `darwinModules.security` | [Application firewall, stealth mode and Touch ID for sudo](../../modules/darwin/security.nix) |
 | `darwinModules.preferences` | [Finder, shared volume and text preferences](../../modules/darwin/preferences.nix) |
 | `darwinModules.nix` | [Nix daemon process type, garbage collection and store optimization](../../modules/darwin/nix.nix) |

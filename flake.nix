@@ -55,6 +55,7 @@
           home-manager.darwinModules.home-manager
           ./modules/darwin/core.nix
         ];
+        brave = ./modules/darwin/brave.nix;
         security = ./modules/darwin/security.nix;
         preferences = ./modules/darwin/preferences.nix;
         nix = ./modules/darwin/nix.nix;
