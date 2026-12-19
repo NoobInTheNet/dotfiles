@@ -5,6 +5,7 @@ dotfiles
 Ghostty
 Gitleaks
 keymap
+oMLX
 OpenCode
 OpenSSH
 reflog

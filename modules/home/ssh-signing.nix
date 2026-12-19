@@ -18,7 +18,7 @@ let
     export SSH_SK_PROVIDER=${lib.escapeShellArg cfg.provider}
     exec /usr/bin/ssh-keygen "$@"
   '';
-  runtimePath = types.addCheck (types.strMatching "/[^[:cntrl:]]+") (s: !(builtins.hasContext s));
+  runtimePath = import ../../lib/runtime-path.nix lib;
 in
 {
   options.dotfiles.signing = {

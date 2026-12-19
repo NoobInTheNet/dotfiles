@@ -24,13 +24,17 @@ in
         self.darwinModules.nix
         self.darwinModules.linux-builder
         {
-          home-manager.users.${example.config.system.primaryUser}.imports = [
-            self.homeModules.prose
-            self.homeModules.agents
-            self.homeModules.searxng
-            self.homeModules.ghostty
-            self.homeModules.zed
-          ];
+          home-manager.users.${example.config.system.primaryUser} = {
+            dotfiles.omlx.executable = "/opt/example/bin/omlx";
+            imports = [
+              self.homeModules.prose
+              self.homeModules.agents
+              self.homeModules.omlx
+              self.homeModules.searxng
+              self.homeModules.ghostty
+              self.homeModules.zed
+            ];
+          };
         }
       ];
     }).system;

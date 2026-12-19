@@ -4,7 +4,14 @@ let
     modules = [
       {
         home-manager.users.example = {
-          imports = [ self.homeModules.searxng ];
+          imports = [
+            self.homeModules.searxng
+            self.homeModules.omlx
+          ];
+          dotfiles.omlx = {
+            executable = "/opt/test tools/omlx";
+            port = 9000;
+          };
           dotfiles.searxng.port = 9888;
         };
       }
@@ -21,6 +28,19 @@ let
     test -z "''${SEARXNG_DEBUG-}"
   '';
 in
+assert agents.omlx.enable && agents.omlx.config.Umask == 63;
+assert
+  agents.omlx.config.ProgramArguments == [
+    "/opt/test tools/omlx"
+    "serve"
+    "--host"
+    "127.0.0.1"
+    "--port"
+    "9000"
+    "--base-path"
+    "${host.config.home-manager.users.example.xdg.stateHome}/omlx"
+    "--headless"
+  ];
 assert agents.searxng.enable && builtins.elem "9888" args;
 pkgs.runCommandLocal "services" { nativeBuildInputs = [ pkgs.yq-go ]; } ''
   export HOME="$TMPDIR"

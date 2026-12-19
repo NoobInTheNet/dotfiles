@@ -39,6 +39,7 @@ Linux coverage ends at evaluation of the activation package.
 | `homeModules.agents` | [Claude Code, Codex and OpenCode](../how-to/configure-agents.md) |
 | `homeModules.ssh-signing` | [SSH signatures and optional hardware keys](../how-to/sign-commits.md) |
 | `homeModules.searxng` | [Local search on macOS](../how-to/run-local-services.md) |
+| `homeModules.omlx` | [Local inference on Apple Silicon](../how-to/run-local-services.md#inference) |
 | `homeModules.ghostty` | [Terminal settings](../../modules/home/ghostty.nix) and platform-specific shortcuts |
 | `homeModules.zed` | [Editor settings](../../modules/home/zed.nix), Vim shortcuts and formatters |
 

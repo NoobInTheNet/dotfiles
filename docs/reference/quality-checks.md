@@ -27,7 +27,7 @@ The author reviews the rationale, identity and sign-off.
 - `workstation` builds a second system with all optional modules, including Ghostty and Zed.
 - `builder-state` runs the pre-activation script in a temporary directory. It checks that an
   existing builder disk stops activation and survives the attempt.
-- `home` evaluates all Home Manager modules together on `aarch64-darwin`, `aarch64-linux`
+- `home` evaluates portable Home Manager modules on `aarch64-darwin`, `aarch64-linux`
   and `x86_64-linux`. It checks that the example leaves the GUI apps out. On Darwin it also
   checks the generated Zsh syntax, completion cache lifecycle and Git identity.
 - `treefmt` runs the [configured tools](../../nix/treefmt.nix) on a writable copy.
@@ -35,7 +35,8 @@ The author reviews the rationale, identity and sign-off.
 - `prose-integration` checks the Git index and message hook with a disposable repository.
 - `agents` checks the instructions, skill and permissions in each generated profile.
 - `signing` checks the generated Git identity, signer and trust file with a synthetic public key.
-- `services` runs the search launcher against a probe and checks file access without a listener.
+- `services` checks the search launcher with a probe, private file access and inference arguments.
+  Neither service starts during the check.
 - `decisions` checks the structure and chosen option of each architecture decision.
 - `workflows` checks the workflow with actionlint and zizmor in offline mode.
 - `privacy` scans the source with Gitleaks and [local rules](../../.gitleaks.toml).
