@@ -1,0 +1,24 @@
+# Documentation
+
+## Tutorial
+
+[Build your first host](tutorials/build-your-first-host.md) and inspect the resulting system.
+
+## How-to guides
+
+- [Import the core module](how-to/import-a-module.md)
+- [Install on a Mac](how-to/install-on-a-mac.md)
+- [Update dependencies](how-to/update-dependencies.md)
+- [Recover a previous generation](how-to/maintain-and-roll-back.md)
+
+## Reference
+
+- [Flake outputs](reference/flake-outputs.md)
+- [Host settings](reference/host-configuration.md)
+- [Quality checks](reference/quality-checks.md)
+
+## Explanation
+
+- [How the profiles fit together](explanation/architecture.md)
+- [Trust and state](explanation/trust-and-state.md)
+- [Architecture decisions](decisions/README.md)

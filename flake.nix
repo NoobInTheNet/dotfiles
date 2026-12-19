@@ -1,0 +1,97 @@
+{
+  description = "An Apple Silicon workstation with nix-darwin and Home Manager";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nix-darwin,
+      home-manager,
+      treefmt-nix,
+    }:
+    let
+      system = "aarch64-darwin";
+      pkgs = nixpkgs.legacyPackages.${system};
+      gitTools = with pkgs; [
+        gitMinimal
+        gitleaks
+        cocogitto
+      ];
+      proseTools = [
+        pkgs.vale
+        pkgs.lychee
+      ];
+      gate = pkgs.writeShellApplication {
+        name = "check";
+        runtimeInputs = gitTools;
+        text = builtins.readFile ./tasks/check/gate;
+      };
+      prose = pkgs.writeShellApplication {
+        name = "prose";
+        runtimeInputs = proseTools;
+        text = builtins.readFile ./tasks/check/prose;
+      };
+      treefmt = (treefmt-nix.lib.evalModule pkgs ./nix/treefmt.nix).config.build;
+    in
+    {
+      darwinModules.core.imports = [
+        home-manager.darwinModules.home-manager
+        ./modules/darwin/core.nix
+      ];
+
+      darwinConfigurations.example = nix-darwin.lib.darwinSystem {
+        modules = [
+          self.darwinModules.core
+          ./hosts/example.nix
+        ];
+      };
+
+      apps.${system} = {
+        check = {
+          type = "app";
+          program = nixpkgs.lib.getExe gate;
+          meta.description = "Check the Git checkout and build the flake checks";
+        };
+        prose = {
+          type = "app";
+          program = nixpkgs.lib.getExe prose;
+          meta.description = "Check Markdown prose and local links";
+        };
+      };
+
+      checks.${system} = import ./nix/checks.nix {
+        inherit
+          self
+          pkgs
+          treefmt
+          prose
+          ;
+      };
+
+      devShells.${system}.default = pkgs.mkShell {
+        inputsFrom = [
+          treefmt.devShell
+          self.checks.${system}.workflows
+        ];
+        packages = gitTools ++ proseTools;
+      };
+
+      formatter.${system} = treefmt.wrapper;
+    };
+}

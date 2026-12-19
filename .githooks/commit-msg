@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+message=$(git stripspace --strip-comments <"$1")
+printf '%s\n' "$message" | gitleaks stdin --redact --no-banner
+printf '%s\n' "$message" | cog verify --file -

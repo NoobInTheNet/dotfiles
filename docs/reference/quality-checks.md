@@ -1,0 +1,34 @@
+# Quality checks
+
+Run commands from the repository root on Apple Silicon.
+
+| Command | Scope |
+| --- | --- |
+| `nix run --no-write-lock-file .#check` | Git checks followed by the flake checks |
+| `nix flake check --no-write-lock-file` | Build and check the tracked source |
+| `nix fmt` | Apply available fixes in the checkout |
+| `nix fmt -- --ci` | Format and fail if files change |
+| `nix run .#prose` | Report prose and local link errors in the checkout |
+| `nix develop` | Open a shell with the pinned tools |
+
+## Git checks
+
+The [gate](../../tasks/check/gate) rejects untracked files outside Git's ignore rules and checks
+both staged and unstaged diffs for whitespace errors. Once a commit exists, Gitleaks scans
+history, messages and email addresses. Cocogitto checks commit messages apart from merges.
+
+The [pre-commit hook](../../.githooks/pre-commit) checks staged changes for whitespace and leaks.
+The [message hook](../../.githooks/commit-msg) checks the proposed message for leaks and format.
+The author reviews the rationale, identity and sign-off.
+
+## Flake checks
+
+- `host` builds the example system and its Home Manager generation.
+- `treefmt` runs the [configured tools](../../nix/treefmt.nix) on a writable copy.
+- `prose` rejects any Vale alert and checks local links and fragments with lychee.
+- `decisions` checks the structure and chosen option of each architecture decision.
+- `workflows` checks the workflow with actionlint and zizmor in offline mode.
+- `privacy` scans the source with Gitleaks and [local rules](../../.gitleaks.toml).
+
+The [workflow](../../.github/workflows/ci.yml) runs the full check on a hosted Mac.
+External links require a separate online check with `nix develop -c lychee --include-fragments .`.

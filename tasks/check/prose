@@ -1,0 +1,8 @@
+# shellcheck shell=bash
+if ! alerts=$(vale --no-global --config=.vale.ini --output=line --glob='*.md' .) ||
+  [[ -n $alerts ]]; then
+  printf '%s\n' "$alerts" >&2
+  exit 1
+fi
+
+exec lychee --offline --include-fragments .

@@ -1,0 +1,18 @@
+# shellcheck shell=bash
+root=$(git rev-parse --show-toplevel)
+cd "$root" || exit 1
+untracked=$(git ls-files --others --exclude-standard)
+if [[ -n $untracked ]]; then
+  echo "Stage new files or move them outside the checkout before checking." >&2
+  exit 1
+fi
+
+git diff --check
+git diff --cached --check
+if git rev-parse --verify --quiet HEAD >/dev/null; then
+  gitleaks git --redact --no-banner --log-opts="--all"
+  git log --all --format='%ae%n%ce%n%B' | gitleaks stdin --redact --no-banner
+  cog check --ignore-merge-commits
+fi
+
+exec nix flake check --no-write-lock-file

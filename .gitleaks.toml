@@ -1,0 +1,18 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "personal-home"
+description = "Use the configured account to derive home paths"
+regex = '''(?m)(?:^|[^a-zA-Z0-9_./-])/(?:Users|home)/([a-zA-Z0-9._-]+)'''
+
+[[rules]]
+id = "personal-email"
+description = "Use example domains for email addresses"
+regex = '''(?i)\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b'''
+
+[[rules.allowlists]]
+regexes = [
+  '''^noreply@github\.com$''',
+  '''(?i)@(?:example\.(?:com|net|org)|users\.noreply\.github\.com)$''',
+]
