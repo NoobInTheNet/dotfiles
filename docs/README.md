@@ -14,6 +14,7 @@
 - [Sign commits with SSH](how-to/sign-commits.md)
 - [Run local services on macOS](how-to/run-local-services.md)
 - [Set up development tools](how-to/set-up-development-tools.md)
+- [Audit your home directory](how-to/audit-home.md)
 - [Install on a Mac](how-to/install-on-a-mac.md)
 - [Update dependencies](how-to/update-dependencies.md)
 - [Recover a previous generation](how-to/maintain-and-roll-back.md)

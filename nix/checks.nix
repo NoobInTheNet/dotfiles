@@ -11,6 +11,7 @@ in
   host = example.system;
   home = import ../tests/home.nix { inherit self pkgs; };
   prose-integration = import ../tests/prose.nix { inherit self pkgs; };
+  home-audit = import ../tests/home-audit.nix { inherit self pkgs; };
   agents = import ../tests/agents.nix { inherit self pkgs; };
   signing = import ../tests/signing.nix { inherit self pkgs; };
   services = import ../tests/services.nix { inherit self pkgs; };
@@ -35,6 +36,7 @@ in
               self.homeModules.searxng
               self.homeModules.toolbox
               self.homeModules.zed-languages
+              self.homeModules.home-audit
               self.homeModules.ghostty
             ];
           };

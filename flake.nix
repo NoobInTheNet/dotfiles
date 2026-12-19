@@ -63,6 +63,7 @@
       };
 
       homeModules = {
+        home-audit = ./modules/home/home-audit.nix;
         zed-languages = ./modules/home/zed-languages.nix;
         toolbox = ./modules/home/toolbox.nix;
         omlx = ./modules/home/omlx.nix;

@@ -43,6 +43,7 @@ Linux coverage ends at evaluation of the activation package.
 | `homeModules.omlx` | [Local inference on Apple Silicon](../how-to/run-local-services.md#inference) |
 | `homeModules.toolbox` | [Command-line development tools](../how-to/set-up-development-tools.md) |
 | `homeModules.zed-languages` | [Zed with Nix and Biome language servers](../how-to/set-up-development-tools.md#language-servers) |
+| `homeModules.home-audit` | [Read-only home directory audit](../how-to/audit-home.md) |
 | `homeModules.ghostty` | [Terminal settings](../../modules/home/ghostty.nix) and platform-specific shortcuts |
 | `homeModules.zed` | [Editor settings](../../modules/home/zed.nix), Vim shortcuts and formatters |
 

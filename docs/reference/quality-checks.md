@@ -33,6 +33,7 @@ The author reviews the rationale, identity and sign-off.
 - `treefmt` runs the [configured tools](../../nix/treefmt.nix) on a writable copy.
 - `prose` rejects any Vale alert and checks local links and fragments with lychee.
 - `prose-integration` checks the Git index and message hook with a disposable repository.
+- `home-audit` checks a disposable home with unusual names, XDG overrides and a linked parent.
 - `agents` checks the instructions, skill and permissions in each generated profile.
 - `signing` checks the generated Git identity, signer and trust file with a synthetic public key.
 - `services` checks the search launcher with a probe, private file access and inference arguments.

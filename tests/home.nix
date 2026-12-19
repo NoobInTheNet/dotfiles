@@ -15,6 +15,7 @@ let
           self.homeModules.agents
           self.homeModules.toolbox
           self.homeModules.zed-languages
+          self.homeModules.home-audit
           self.homeModules.ghostty
           {
             home = {
