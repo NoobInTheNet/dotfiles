@@ -6,6 +6,7 @@
 }:
 {
   host = self.darwinConfigurations.example.system;
+  home = import ../tests/home.nix { inherit self pkgs; };
 
   treefmt = pkgs.runCommandLocal "format" { nativeBuildInputs = [ treefmt.wrapper ]; } ''
     # Check a writable copy without initializing a Git repository.

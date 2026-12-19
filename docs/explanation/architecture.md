@@ -11,3 +11,7 @@ therefore affect both profiles. Building the entire system checks that the two s
 A downstream flake can replace the host while importing the same core. Its own lock file controls
 when it adopts changes. This keeps private settings out of the public dependency graph and lets
 the example build independently.
+
+The Home Manager modules take their settings from the user profile. None needs the system
+configuration. A standalone profile can therefore import just Git or the full set without
+importing nix-darwin. The host supplies the author's identity and decides whether to sign.

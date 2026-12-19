@@ -1,0 +1,72 @@
+{ self, pkgs }:
+let
+  inherit (self.inputs) home-manager nixpkgs;
+  evaluate =
+    system:
+    let
+      packages = nixpkgs.legacyPackages.${system};
+      username = "reader";
+      root = if packages.stdenv.hostPlatform.isDarwin then "/Users" else "/home";
+      profile = home-manager.lib.homeManagerConfiguration {
+        pkgs = packages;
+        modules = [
+          self.homeModules.default
+          {
+            home = {
+              inherit username;
+              homeDirectory = "${root}/${username}";
+              stateVersion = "26.11";
+            };
+          }
+        ];
+      };
+      inherit (profile.config.programs) git direnv;
+    in
+    assert git.enable && direnv.enable && direnv.nix-direnv.enable;
+    assert profile.config.xdg.enable && profile.config.programs.zsh.enable;
+    assert !(git.settings.user ? name || git.settings.user ? email);
+    assert git.signing.key == null;
+    assert (direnv.config.whitelist or { }) == { };
+    profile.activationPackage.drvPath;
+
+  systems = [
+    "aarch64-darwin"
+    "aarch64-linux"
+    "x86_64-linux"
+  ];
+  inherit (self.darwinConfigurations.example) config;
+  user = config.home-manager.users.${config.system.primaryUser};
+  completion = pkgs.writeText "completion.zsh" user.programs.zsh.completionInit;
+in
+# Force standalone evaluation without depending on Linux store outputs.
+builtins.deepSeq (map evaluate systems) (
+  pkgs.runCommandLocal "home"
+    {
+      nativeBuildInputs = [
+        pkgs.zsh
+        pkgs.gitMinimal
+      ];
+    }
+    ''
+      cd ${user.home.activationPackage}/home-files
+      zsh -fn .config/zsh/.zshrc
+      email=$(git config --file .config/git/config --get user.email)
+      test "$email" = ${pkgs.lib.escapeShellArg user.programs.git.settings.user.email}
+      export HOME="$TMPDIR"
+      export XDG_CACHE_HOME="$HOME/cache"
+      dump="$XDG_CACHE_HOME/zsh/zcompdump-$(zsh -fc 'print $ZSH_VERSION')"
+      zsh -f ${completion}
+      test -s "$dump"
+      echo '# cached' >> "$dump"
+      zsh -f ${completion}
+      grep -qx '# cached' "$dump"
+      touch -t 200001010000 "$dump"
+      zsh -f ${completion}
+      test -s "$dump"
+      if grep -qx '# cached' "$dump"; then
+        echo "Zsh reused an expired completion cache" >&2
+        exit 1
+      fi
+      touch "$out"
+    ''
+)

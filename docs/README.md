@@ -7,6 +7,7 @@
 ## How-to guides
 
 - [Import the core module](how-to/import-a-module.md)
+- [Reuse individual Home Manager modules](how-to/reuse-home-modules.md)
 - [Install on a Mac](how-to/install-on-a-mac.md)
 - [Update dependencies](how-to/update-dependencies.md)
 - [Recover a previous generation](how-to/maintain-and-roll-back.md)

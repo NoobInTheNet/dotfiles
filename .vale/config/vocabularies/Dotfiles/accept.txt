@@ -2,4 +2,5 @@ actionlint
 Cocogitto
 dotfiles
 Gitleaks
+reflog
 zizmor

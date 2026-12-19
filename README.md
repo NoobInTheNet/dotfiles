@@ -1,8 +1,9 @@
 # dotfiles
 
 This flake configures an Apple Silicon Mac with nix-darwin and manages one user profile with
-Home Manager. The [example host](hosts/example.nix) uses a fictional account and builds without
-a private repository or credentials.
+Home Manager. The [example host](hosts/example.nix) sets up Zsh, Git, direnv and XDG directories.
+The shell includes fuzzy file search, shared history and syntax highlighting. Git uses delta
+for review. The example uses a fictional account and builds without a private repository or credentials.
 
 ## Build the example
 
@@ -19,6 +20,7 @@ The result is a system in the Nix store. This command leaves the running system 
 
 - [Walk through the first build](docs/tutorials/build-your-first-host.md) and inspect the result.
 - [Import the core module](docs/how-to/import-a-module.md) into a flake you control.
+- [Reuse individual Home Manager modules](docs/how-to/reuse-home-modules.md) on macOS or Linux.
 - [Review the activation and recovery steps](docs/how-to/install-on-a-mac.md) before switching.
 
 [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)

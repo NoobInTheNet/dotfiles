@@ -55,7 +55,21 @@
         ./modules/darwin/core.nix
       ];
 
+      homeModules = {
+        shell = ./modules/home/shell.nix;
+        git = ./modules/home/git.nix;
+        direnv = ./modules/home/direnv.nix;
+        xdg = ./modules/home/xdg.nix;
+        default.imports = [
+          self.homeModules.shell
+          self.homeModules.git
+          self.homeModules.direnv
+          self.homeModules.xdg
+        ];
+      };
+
       darwinConfigurations.example = nix-darwin.lib.darwinSystem {
+        specialArgs.dotfiles = self;
         modules = [
           self.darwinModules.core
           ./hosts/example.nix

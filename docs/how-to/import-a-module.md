@@ -15,6 +15,7 @@ version of nix-darwin that the module was tested with.
     { dotfiles, nix-darwin, ... }:
     {
       darwinConfigurations.workstation = nix-darwin.lib.darwinSystem {
+        specialArgs = { inherit dotfiles; };
         modules = [
           dotfiles.darwinModules.core
           ./host.nix
@@ -25,7 +26,7 @@ version of nix-darwin that the module was tested with.
 ```
 
 Copy [the example host](../../hosts/example.nix) beside it as `host.nix`. Replace the fictional
-name with an existing macOS account's short name and set the hostname. Check the
+name with an existing macOS account's short name. Set the hostname and Git identity. Check the
 [host settings](../reference/host-configuration.md) before choosing state versions.
 
 If the directory is under Git, stage both files in that repository. Resolve the inputs and

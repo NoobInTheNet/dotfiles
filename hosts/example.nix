@@ -1,3 +1,4 @@
+{ dotfiles, lib, ... }:
 let
   username = "example";
 in
@@ -7,7 +8,16 @@ in
   system.primaryUser = username;
   users.users.${username}.home = "/Users/${username}";
 
-  # These select compatibility defaults for a new installation.
+  # Home Manager initializes completion after collecting the user's search paths.
+  programs.zsh.enableGlobalCompInit = lib.mkDefault false;
+
   system.stateVersion = 7;
-  home-manager.users.${username}.home.stateVersion = "26.11";
+  home-manager.users.${username} = {
+    imports = [ dotfiles.homeModules.default ];
+    home.stateVersion = "26.11";
+    programs.git.settings.user = {
+      name = "Example Developer";
+      email = "developer@example.com";
+    };
+  };
 }
