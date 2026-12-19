@@ -6,6 +6,7 @@ Ghostty
 Gitleaks
 keymap
 OpenCode
+OpenSSH
 reflog
 scrollback
 zizmor

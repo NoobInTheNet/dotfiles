@@ -62,6 +62,7 @@
       };
 
       homeModules = {
+        ssh-signing = ./modules/home/ssh-signing.nix;
         agents = ./modules/home/agents.nix;
         prose = ./modules/home/prose.nix;
         shell = ./modules/home/shell.nix;

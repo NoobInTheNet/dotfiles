@@ -24,6 +24,21 @@ let
           }
         ];
       };
+      signed = home-manager.lib.homeManagerConfiguration {
+        pkgs = packages;
+        modules = [
+          self.homeModules.ssh-signing
+          ../hosts/signing.nix
+          {
+            home = {
+              inherit username;
+              homeDirectory = "${root}/${username}";
+              stateVersion = "26.11";
+            };
+            programs.git.settings.user.email = "reader@example.org";
+          }
+        ];
+      };
       inherit (profile.config.programs)
         git
         direnv
@@ -39,7 +54,11 @@ let
     assert ghostty.enable && ghostty.package == null;
     assert zed-editor.enable && zed-editor.package == null;
     assert (ghostty.settings ? macos-titlebar-style) == packages.stdenv.hostPlatform.isDarwin;
-    profile.activationPackage.drvPath;
+    assert signed.config.programs.git.signing.format == "ssh";
+    [
+      profile.activationPackage.drvPath
+      signed.activationPackage.drvPath
+    ];
 
   systems = [
     "aarch64-darwin"
