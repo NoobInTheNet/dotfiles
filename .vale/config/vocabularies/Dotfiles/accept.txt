@@ -5,10 +5,12 @@ dotfiles
 Ghostty
 Gitleaks
 keymap
+neurodiversity
 oMLX
 OpenCode
 OpenSSH
 reflog
 scrollback
 SearXNG
+Sexualization
 zizmor
