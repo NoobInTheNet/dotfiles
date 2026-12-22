@@ -34,7 +34,7 @@ ends at evaluation of the activation package.
 | Output | Behavior |
 | --- | --- |
 | `homeModules.shell` | Zsh, prompt, completion, search and file tools |
-| `homeModules.git` | Explicit identity, fast-forward pulls and delta diffs |
+| `homeModules.git` | Explicit identity and delta diffs |
 | `homeModules.direnv` | direnv with Nix integration and no trusted directory prefixes |
 | `homeModules.xdg` | XDG base directories without moving existing files |
 | `homeModules.default` | Shell, Git, direnv and XDG |
