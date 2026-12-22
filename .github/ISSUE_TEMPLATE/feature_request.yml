@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Feature or change request
+description: Ask for a new feature, or for a change to existing behavior.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Why
+      description: The problem or the need, and who has it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The smallest change that solves it, and how to verify it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other ways to solve the problem, such as an option in your own host file.
+  - type: input
+    id: ai
+    attributes:
+      label: AI assistance
+      description: If an AI tool helped, name the tool and model. See the [policy](https://github.com/NoobInTheNet/dotfiles/blob/main/CONTRIBUTING.md#ai-assistance).
+      placeholder: "Assisted-by: <tool> (<model>)"
