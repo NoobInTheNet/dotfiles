@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 { self, pkgs }:
 let
   host = self.darwinConfigurations.example.extendModules {

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 {
   self,
   pkgs,
@@ -33,6 +34,14 @@
   decisions = pkgs.runCommandLocal "decisions" { nativeBuildInputs = [ pkgs.rumdl ]; } ''
     cd ${self}
     sh tests/decisions.sh
+    touch "$out"
+  '';
+
+  licenses = pkgs.runCommandLocal "licenses" { nativeBuildInputs = [ pkgs.reuse ]; } ''
+    cd ${self}
+    reuse lint
+    # GitHub reads the first copy and REUSE requires the second.
+    cmp LICENSE LICENSES/MPL-2.0.txt
     touch "$out"
   '';
 

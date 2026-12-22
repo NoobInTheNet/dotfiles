@@ -8,6 +8,7 @@
 | [0004](0004-reproducible-quality-checks.md) | Separate source checks from Git checks |
 | [0005](0005-agent-instructions.md) | Share instructions through native agent modules |
 | [0006](0006-runtime-state.md) | Separate runtime state from declarations |
+| [0007](0007-file-level-copyleft.md) | License the source under MPL-2.0 |
 
 Record a decision when reversing it would change who owns state, who can apply changes, or how
 another flake uses the modules. Routine option changes belong in the commit message.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 {
   description = "An Apple Silicon workstation with nix-darwin and Home Manager";
 

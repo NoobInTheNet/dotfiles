@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 { lib, ... }:
 {
   # User preferences can yield to a managed policy.

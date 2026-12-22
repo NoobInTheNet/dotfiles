@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 # shellcheck shell=bash
 if ! alerts=$(vale --no-global --config=.vale.ini --output=line --glob='*.md' .) ||
   [[ -n $alerts ]]; then

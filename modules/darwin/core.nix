@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 { config, lib, ... }:
 let
   builder = config.nix.linux-builder;
