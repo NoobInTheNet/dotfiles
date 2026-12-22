@@ -11,7 +11,6 @@ in
         user.useConfigOnly = mkDefault true;
         init.defaultBranch = mkDefault "main";
         merge.conflictStyle = mkDefault "zdiff3";
-        pull.ff = mkDefault "only";
         push = {
           autoSetupRemote = mkDefault true;
           # A background fetch can advance an implicit lease. Also check the local reflog
