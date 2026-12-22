@@ -15,7 +15,13 @@ Run commands from the repository root on Apple Silicon.
 
 The [gate](../../tasks/check/gate) rejects untracked files outside Git's ignore rules and checks
 both staged and unstaged diffs for whitespace errors. Once a commit exists, Gitleaks scans
-history, messages and email addresses. Cocogitto checks commit messages apart from merges.
+the history of the current branch and its commit messages. Cocogitto checks those messages
+apart from merges.
+
+[Message rules](../../.gitleaks-messages.toml) extend the [file rules](../../.gitleaks.toml).
+They accept any email address in a `Signed-off-by` or `Co-authored-by` trailer, because the
+sign-off needs one. Everywhere else a personal address fails, and so does a secret on any line.
+No check reads the author and committer fields.
 
 The [pre-commit hook](../../.githooks/pre-commit) checks staged changes for whitespace and leaks.
 The [message hook](../../.githooks/commit-msg) checks the proposed message for leaks and format.
@@ -39,6 +45,8 @@ The author reviews the rationale, identity and sign-off.
 - `services` checks the search launcher with a probe, private file access and inference arguments.
   Neither service starts during the check.
 - `decisions` checks the structure and chosen option of each architecture decision.
+- `messages` commits to a disposable repository. The hooks must accept an ordinary identity and
+  reject a token or personal address in a message, and an address in a file.
 - `licenses` checks with `reuse lint` that every file names its license and copyright holder.
   It also checks that `LICENSE` matches the copy in `LICENSES`.
 - `workflows` checks the workflow with actionlint and zizmor in offline mode.

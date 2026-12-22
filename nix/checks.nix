@@ -14,6 +14,7 @@
   agents = import ../tests/agents.nix { inherit self pkgs; };
   signing = import ../tests/signing.nix { inherit self pkgs; };
   services = import ../tests/services.nix { inherit self pkgs; };
+  messages = import ../tests/messages.nix { inherit self pkgs; };
   builder-state = import ../tests/builder-state.nix { inherit self pkgs; };
 
   treefmt = pkgs.runCommandLocal "format" { nativeBuildInputs = [ treefmt.wrapper ]; } ''
