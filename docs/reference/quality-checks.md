@@ -49,9 +49,31 @@ The author reviews the rationale, identity and sign-off.
   reject a token or personal address in a message, and an address in a file.
 - `licenses` checks with `reuse lint` that every file names its license and copyright holder.
   It also checks that `LICENSE` matches the copy in `LICENSES`.
-- `workflows` checks the workflow with actionlint and zizmor in offline mode.
+- `workflows` checks both workflows with actionlint and zizmor in offline mode.
 - `privacy` scans the source with Gitleaks and [local rules](../../.gitleaks.toml) for account paths,
   email addresses and SSH public keys.
 
-The [workflow](../../.github/workflows/ci.yml) runs the full check on a hosted Mac.
+## Pull request checks
+
+Two status checks must pass before a pull request can land.
+
+`ci` comes from [`ci.yml`](../../.github/workflows/ci.yml), which also runs on `main`. It passes
+when both of its jobs succeed:
+
+- `check` runs the full check on a hosted Mac.
+- `secrets` scans the history with Gitleaks and its default rules. The scanner comes from a pinned
+  [workflow in another repository](https://github.com/sealambda/.github/blob/467db2002c9e9ee93f689f8d47b2effd7ef02495/.github/workflows/secrets.yml),
+  so a pull request can loosen it only with a visible change to `ci.yml`.
+
+`pull request text` comes from [`pull-request-text.yml`](../../.github/workflows/pull-request-text.yml).
+It runs again after an edit of the title, the description or a label. It checks that
+
+- the description keeps the sections of the template and every self-review box is ticked
+- Cocogitto accepts the title and description as a commit message, and Gitleaks finds no leak there
+- every commit has a sign-off, and none names an AI in `Co-authored-by`
+- the change and each commit stay within the [size limits](../../CONTRIBUTING.md#size), unless the
+  pull request has the `size-exempt` label
+
+## External links
+
 External links require a separate online check with `nix develop -c lychee --include-fragments .`.

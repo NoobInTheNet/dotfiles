@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MPL-2.0
-name: Check
+name: CI
 
+# Builds and scans the code. `pull-request-text.yml` checks the title, the
+# description, the commit messages and the size of a pull request.
 on:
   pull_request:
   push:
@@ -11,7 +13,7 @@ permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -27,3 +29,26 @@ jobs:
           persist-credentials: false
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       - run: nix run --no-write-lock-file .#check
+
+  # The check above scans with the rules of the checkout, which a pull request
+  # can change. This scanner and its rules come from another repository.
+  secrets:
+    name: secrets
+    uses: sealambda/.github/.github/workflows/secrets.yml@467db2002c9e9ee93f689f8d47b2effd7ef02495 # main
+    permissions:
+      contents: read
+
+  # The required status check of this workflow. It fails unless every needed
+  # job succeeded.
+  ci:
+    name: ci
+    if: always()
+    needs: [check, secrets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require every needed job to succeed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: echo "$NEEDS" | jq -e 'to_entries | all(.[]; .value.result == "success")'
