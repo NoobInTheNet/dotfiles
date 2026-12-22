@@ -24,7 +24,8 @@ Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 imperative subject and a body that explains why the change matters. Each commit should pass
 the checks on its own.
 
-Review your public Git name and use a GitHub `noreply` address. Both the commit and the
-sign-off publish your identity. Read the [Developer Certificate of Origin](https://developercertificate.org/)
-and add your own `Signed-off-by` trailer with `git commit -s` if you can certify the change.
-Use `-S` to sign with your configured key.
+Review your public Git name and address. Both the commit and the sign-off publish them for good.
+The checks accept any address there, and a GitHub `noreply` address keeps yours private.
+Read the [Developer Certificate of Origin](https://developercertificate.org/) and add your own
+`Signed-off-by` trailer with `git commit -s` if you can certify the change. Use `-S` to sign
+with your configured key.

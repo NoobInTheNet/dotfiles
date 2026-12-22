@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MPL-2.0
+# Rules for commit messages. They accept the identity that a sign-off publishes.
+[extend]
+path = ".gitleaks.toml"
+
+[[rules]]
+id = "personal-email"
+
+[[rules.allowlists]]
+regexTarget = "line"
+regexes = [
+  '''^\s*(?:Signed-off-by|Co-authored-by): [^<>@]+ <[^<>@\s]+@[^<>@\s]+>\s*$''',
+]

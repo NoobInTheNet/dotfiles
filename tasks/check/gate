@@ -11,8 +11,9 @@ fi
 git diff --check
 git diff --cached --check
 if git rev-parse --verify --quiet HEAD >/dev/null; then
-  gitleaks git --redact --no-banner --log-opts="--all"
-  git log --all --format='%ae%n%ce%n%B' | gitleaks stdin --redact --no-banner
+  # These rules belong to this checkout, so another branch can follow different ones.
+  gitleaks git --redact --no-banner --log-opts=HEAD
+  git log --format=%B | gitleaks stdin --config .gitleaks-messages.toml --redact --no-banner
   cog check --ignore-merge-commits
 fi
 
