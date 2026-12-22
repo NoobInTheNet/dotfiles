@@ -58,7 +58,9 @@ Signed-off-by: Your Name <you@example.com>
 
 - **One pull request is one change.** Its title is a Conventional Commit, because the title
   becomes the commit subject on `main`.
-- **Open it as a draft** and fill in the template. Mark it ready when the checks pass.
+- **Open it as a draft** and fill in the template. Mark it ready when the checks pass. CI
+  [checks](docs/reference/quality-checks.md#pull-request-checks) the code, the title, the
+  description, the sign-offs and the size.
 - **Make dependent changes a stack:** one pull request for each layer, based on the branch below
   it. Each layer passes the checks alone. A stack needs branches in this repository, so from a
   fork send one layer at a time.
