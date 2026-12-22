@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MPL-2.0
+version = 1
+
+# Every file has the same copyright holder. A source file names its license in
+# its own header, so a new one without a header fails `reuse lint`.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "The dotfiles contributors"
+
+# These files cannot hold a header, or would show it to their readers.
+[[annotations]]
+path = ["**/*.md", ".vale/config/vocabularies/**", "flake.lock"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "The dotfiles contributors"
+SPDX-License-Identifier = "MPL-2.0"

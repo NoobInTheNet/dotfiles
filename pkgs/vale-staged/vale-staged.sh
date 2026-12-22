@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 # shellcheck shell=bash
 # A raw diff carries the staged object ID, so no worktree read can race a partial commit.
 git diff --cached --raw -z --no-abbrev --no-renames --no-ext-diff --diff-filter=AMT -- ':(top,glob)**/*.md' |

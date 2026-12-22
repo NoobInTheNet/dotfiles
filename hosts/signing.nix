@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 { config, lib, ... }:
 {
   # An all-zero public payload exercises the file format. No signing identity exists.

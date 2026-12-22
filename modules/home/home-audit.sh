@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 # shellcheck shell=bash
 export LC_ALL=C
 shopt -s dotglob nullglob

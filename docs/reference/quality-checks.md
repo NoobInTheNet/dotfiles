@@ -39,6 +39,8 @@ The author reviews the rationale, identity and sign-off.
 - `services` checks the search launcher with a probe, private file access and inference arguments.
   Neither service starts during the check.
 - `decisions` checks the structure and chosen option of each architecture decision.
+- `licenses` checks with `reuse lint` that every file names its license and copyright holder.
+  It also checks that `LICENSE` matches the copy in `LICENSES`.
 - `workflows` checks the workflow with actionlint and zizmor in offline mode.
 - `privacy` scans the source with Gitleaks and [local rules](../../.gitleaks.toml) for account paths,
   email addresses and SSH public keys.

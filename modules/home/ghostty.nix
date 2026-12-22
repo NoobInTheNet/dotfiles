@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 { lib, pkgs, ... }:
 let
   inherit (lib) mkDefault;

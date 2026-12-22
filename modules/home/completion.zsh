@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 autoload -Uz compinit
 () {
   local cache=${XDG_CACHE_HOME:-$HOME/.cache}/zsh

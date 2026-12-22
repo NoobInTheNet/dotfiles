@@ -40,4 +40,4 @@ login jobs, a synthetic signing key and a placeholder inference executable.
   Nix maintenance, a Linux builder, Ghostty or Zed.
 - [Review the activation and recovery steps](docs/how-to/install-on-a-mac.md) before switching.
 
-[Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
+[Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MPL-2.0](LICENSE)
