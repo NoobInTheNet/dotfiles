@@ -13,6 +13,8 @@ AI agents. One person maintains this repository, the account in
   [decision record](docs/decisions/README.md).
 - **Anything smaller:** send the pull request.
 
+Everyone who takes part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 Show how to reproduce a bug with the example host. Leave real account details, credentials, home
 paths and machine inventories out of issues, patches and logs.
 

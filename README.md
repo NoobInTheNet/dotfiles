@@ -65,7 +65,8 @@ and [decision records](docs/decisions/README.md). Start with
 ## Contributing
 
 Contributions are welcome, including AI-assisted ones that say so. Read
-[`CONTRIBUTING.md`](CONTRIBUTING.md) first.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) first. Everyone who takes part follows the
+[Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Security
 
@@ -76,4 +77,4 @@ issue for one.
 
 The source is under the [Mozilla Public License 2.0](LICENSE).
 [A decision record](docs/decisions/0007-file-level-copyleft.md) explains what that means when you
-copy a file.
+copy a file. [`REUSE.toml`](REUSE.toml) records the one exception, the text of the Code of Conduct.
